@@ -29,3 +29,30 @@ HTML5 – Structure of the application.
 CSS3 – Styling and responsive UI.
 
 JavaScript – Puzzle logic and interactivity.
+
+## 📂 Project Structure
+
+```text
+Kakuro-Puzzle/
+│
+├── index.html
+├── style.css
+│
+├── js/
+│   ├── main.js
+│   ├── puzzle.js
+│   │
+│   └── game/
+│       └── validator.js
+│
+└── README.md
+```
+
+### File Organization
+
+- **index.html** – Main entry point of the application.
+- **style.css** – Handles styling, layout, and responsive design.
+- **js/main.js** – Handles application initialization and main functionality.
+- **js/puzzle.js** – Manages puzzle generation, puzzle data, and related logic.
+- **js/game/validator.js** – Handles input validation and checks Kakuro game rules.
+- **README.md** – Project documentation and setup instructions.

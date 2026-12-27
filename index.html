@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAKURO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <h1>KAKURO</h1>
+            </div>
+            <nav>
+                <a href="#game">Game</a>
+            </nav>
+        </header>
+        <main>
+            <section id="game" class="game">
+                <div class="gameheader">
+                    <h2>Kakuro puzzle</h2>
+                    <p>Numbers entered should be from 1-9</p>
+                </div>
+                <div class="levels">
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                    <button id="newgame">New Game</button>
+                    <button id="reset">Reset</button>
+                </div>
+                <div id="board" class="board"></div>
+                <div class="result">
+                    <button id="sol">Solution</button>
+                    <button id="hint">Hint</button>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>Kakuro Puzzle</p>
+        </footer>
+        
+    </div>
+    <script type="module" src="./js/main.js"></script>
+    
+    
+</body>
+</html>

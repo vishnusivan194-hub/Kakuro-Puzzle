@@ -7,44 +7,47 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app-container">
+    <div class="app">
         <header class="header">
-            <div class="logo">
-                <h1>KAKURO</h1>
-            </div>
+            <h1>KAKURO</h1>
             <nav>
-                <a href="#game">Game</a>
+                <a href="#game" class="active">Game</a>
+                <a class="soon" title="Coming later">Analysis</a>
             </nav>
         </header>
-        <main>
-            <section id="game" class="game">
-                <div class="gameheader">
-                    <h2>Kakuro puzzle</h2>
-                    <p>Numbers entered should be from 1-9</p>
+        <main id="game">
+            <aside class="panel">
+                <h2>How to play</h2>
+                <ol>
+                    <li>Fill white cells with 1 to 9.</li>
+                    <li>Each run adds up to its clue.</li>
+                    <li>No digit repeats in a run.</li>
+                </ol>
+                <h2>Levels</h2>
+                <ul id="levels"></ul>
+            </aside>
+            <section class="play">
+                <div class="row">
+                    <button id="undo">Undo</button>
+                    <button id="redo">Redo</button>
+                    <span id="timer">00:00</span>
+                    <button id="erase">Erase</button>
+                    <button id="notes" aria-pressed="false">Notes</button>
                 </div>
-                <div class="levels">
-                    <select id="difficulty">
-                        <option value="easy">Easy</option>
-                        <option value="medium">Medium</option>
-                        <option value="hard">Hard</option>
-                    </select>
-                    <button id="newgame">New Game</button>
-                    <button id="reset">Reset</button>
-                </div>
-                <div id="board" class="board"></div>
-                <div class="result">
-                    <button id="sol">Solution</button>
+                <p id="title"></p>
+                <div class="board-wrap"><div id="board"></div></div>
+                <p id="message" role="status"></p>
+                <div class="row" id="pad"></div>
+                <div class="row">
+                    <button id="check" class="primary">Check</button>
                     <button id="hint">Hint</button>
+                    <button id="solution">Solution</button>
+                    <button id="reset">Start over</button>
+                    <button id="newgame">New puzzle</button>
                 </div>
             </section>
         </main>
-        <footer>
-            <p>Kakuro Puzzle</p>
-        </footer>
-        
     </div>
     <script type="module" src="./js/main.js"></script>
-    
-    
 </body>
 </html>

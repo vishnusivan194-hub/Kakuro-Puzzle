@@ -1,111 +1,81 @@
 
-import { puzzle } from "../puzzle.js";
+export function getRuns(puzzle) {
+    const runs = [];
+
+    puzzle.forEach((row, r) => {
+        row.forEach((cell, c) => {
+            if (cell.type !== "clue") return;
+
+            for (const [target, dr, dc] of [
+                [cell.right, 0, 1],
+                [cell.down, 1, 0]
+            ]) {
+                if (!target) continue;
+
+                const cells = [];
+
+                for (
+                    let y = r + dr, x = c + dc;
+                    puzzle[y]?.[x]?.type === "white";
+                    y += dr, x += dc
+                ) {
+                    cells.push({
+                        row: y,
+                        col: x
+                    });
+                }
+
+                runs.push({
+                    target,
+                    cells
+                });
+            }
+        });
+    });
+
+    return runs;
+}
 
 export function validateRun(values, target) {
+    const filled = values.filter(v => v !== 0);
 
-    const filledValues = values.filter(value => value !== 0);
-
-    const uniqueValues = new Set(filledValues);
-
-    if (uniqueValues.size !== filledValues.length) {
-        return {
-            valid: false,
-            complete: false,
-            message: "Duplicate number"
-        };
+    if (new Set(filled).size !== filled.length) {
+        return false;
     }
 
-    const sum = filledValues.reduce((total, value) => total + value, 0);
+    const sum = filled.reduce(
+        (total, v) => total + v,
+        0
+    );
 
-    if (sum > target) {
-        return {
-            valid: false,
-            complete: false,
-            message: "Sum exceeded"
-        };
-    }
+    return filled.length === values.length
+        ? sum === target
+        : sum < target;
+}
 
-    if (filledValues.length === values.length) {
+export function checkPuzzle(puzzle) {
+    const invalid = new Set();
 
-        if (sum === target) {
-            return {
-                valid: true,
-                complete: true,
-                message: "Correct"
-            };
+    for (const run of getRuns(puzzle)) {
+        const values = run.cells.map(
+            p => puzzle[p.row][p.col].value
+        );
+
+        if (!validateRun(values, run.target)) {
+            run.cells.forEach(p => {
+                invalid.add(`${p.row},${p.col}`);
+            });
         }
-
-        return {
-            valid: false,
-            complete: true,
-            message: "Incorrect sum"
-        };
-
     }
+
+    const empty = puzzle.flat().filter(
+        c => c.type === "white" && !c.value
+    ).length;
 
     return {
-        valid: true,
-        complete: false,
-        message: "Incomplete"
+        invalid,
+        empty,
+        solved: empty === 0 && invalid.size === 0
     };
-
 }
 
-export function getRun(row, col, direction) {
-
-    const values = [];
-    const cells = [];
-
-    let r = row;
-    let c = col;
-    let clue = null;
-
-    if (direction === "horizontal") {
-
-        while (c > 0 && puzzle[r][c - 1].type === "white") {
-            c--;
-        }
-
-        if (c > 0 && puzzle[r][c - 1].type === "clue") {
-            clue = puzzle[r][c - 1].right;
-        }
-
-        while (c < puzzle[r].length && puzzle[r][c].type === "white") {
-            values.push(puzzle[r][c].value);
-            cells.push({ row: r, col: c });
-            c++;
-        }
-
-    } else {
-
-        while (r > 0 && puzzle[r - 1][c].type === "white") {
-            r--;
-        }
-
-        if (r > 0 && puzzle[r - 1][c].type === "clue") {
-            clue = puzzle[r - 1][c].down;
-        }
-
-        while (r < puzzle.length && puzzle[r][c].type === "white") {
-            values.push(puzzle[r][c].value);
-            cells.push({ row: r, col: c });
-            r++;
-        }
-
-    }
-
-    return { values, clue, cells };
-
-}
-
-export function validateCell(row, col) {
-
-    const horizontal = getRun(row, col, "horizontal");
-    const vertical = getRun(row, col, "vertical");
-
-    const hResult = validateRun(horizontal.values, horizontal.clue);
-    const vResult = validateRun(vertical.values, vertical.clue);
-
-    return hResult.valid && vResult.valid;
-
-}

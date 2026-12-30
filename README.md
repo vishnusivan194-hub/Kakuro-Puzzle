@@ -8,6 +8,8 @@ Kakuro is a logic-based number puzzle that combines elements of Sudoku and cross
 
 Each digit must be unique within its respective clue sequence.
 
+The Kakuro solver implements four different algorithmic strategies, consisting of two Backtracking approaches and two Branch and Bound approaches. The first is **Constraint-Guided Backtracking with Forward Checking and Sum Pruning**, which updates candidate domains after every assignment and eliminates branches that cannot satisfy the required clue sums. The second is **MRV + Degree Heuristic Backtracking**, which prioritizes the most constrained cells by selecting those with the fewest valid candidates and using the Degree Heuristic to break ties. The third is **Parallel Heuristic-Guided Branch and Bound**, which distributes independent search branches across multiple worker threads and uses feasibility bounds to eliminate invalid possibilities. The fourth is **Meet-in-the-Middle Branch and Bound**, which divides the puzzle into two groups, explores their partial assignments independently and combines compatible results using hash-table matching. These four strategies provide different approaches to reducing the search space and are compared based on execution time, nodes explored, backtracking, pruning and overall solving performance.
+
 ✨ Features
 
 Interactive Kakuro puzzle interface.
@@ -33,19 +35,41 @@ JavaScript – Puzzle logic and interactivity.
 ## 📂 Project Structure
 
 ```text
-Kakuro-Puzzle/
+KAKURO/
 │
 ├── index.html
 ├── style.css
+├── package.json
+├── README.md
 │
 ├── js/
 │   ├── main.js
 │   ├── puzzle.js
+│   ├── analysis.js
+│   ├── worker.js
 │   │
 │   └── game/
 │       └── validator.js
 │
-└── README.md
+└── backend/
+    │
+    │
+    ├── src/
+    │   └── kakuro/
+    │       ├── Server.java
+    │       ├── Puzzle.java
+    │       ├── Json.java
+    │       ├── Solver.java
+    │       │
+    │       ├── ForwardCheckingSolver.java
+    │       ├── MrvDegreeSolver.java
+    │       ├── ParallelBnbSolver.java
+    │       └── MitmSolver.java
+    │
+    └── test/
+        ├── make-puzzles.mjs
+        ├── SolverTest.java
+        └── TestAccess.java
 ```
 
 ### File Organization
